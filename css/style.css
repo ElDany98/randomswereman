@@ -1,0 +1,277 @@
+/* Estilos base — Ransomwereman MVP */
+/* Estética retro-cyber con fondo oscuro */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a1a;
+    color: #00ff88;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* Contenedor principal del juego */
+#game-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Canvas del juego */
+#game-canvas {
+    border: 2px solid #2d2d6b;
+    display: block;
+    background-color: #0d0d22;
+}
+
+/* Efecto de scanlines CRT — simula monitor retro */
+#scanlines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 520px;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.04) 2px,
+        rgba(0, 0, 0, 0.04) 4px
+    );
+    z-index: 5;
+}
+
+/* HUD — retro-arcade mejorado */
+#hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 600px;
+    padding: 8px 16px;
+    background-color: #0a0a1aee;
+    border-top: 2px solid #2d2d6b;
+    border-bottom: 2px solid #2d2d6b;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #00ff88;
+}
+
+#hud-title {
+    color: #00ccff;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#hud-objective {
+    color: #00ff88;
+}
+
+#hud-scripts {
+    color: #ffaa00;
+}
+
+#hud-score {
+    color: #ffaa00;
+    font-weight: bold;
+}
+
+#hud-timer {
+    color: #00ff88;
+}
+
+#hud-enemies {
+    color: #ff3366;
+}
+
+#hud-exit {
+    color: #ff4444;
+}
+
+.timer-warning {
+    color: #ff4444 !important;
+}
+
+@media (max-width: 620px) {
+    #hud {
+        font-size: 11px;
+        letter-spacing: 1px;
+        padding: 6px 8px;
+    }
+    #hud-title {
+        font-size: 12px;
+    }
+}
+
+/* Overlays para pantallas de victoria y derrota — retro-cyber */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(8, 8, 16, 0.92);
+    background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.08) 2px,
+        rgba(0, 0, 0, 0.08) 4px
+    );
+    z-index: 10;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 48px;
+}
+
+.overlay-content h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Victoria — glow verde neón */
+#victory-screen .overlay-content h1 {
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 40px #00ff88, 0 0 80px #00ff8844;
+}
+
+/* Derrota — glow rojo */
+#defeat-screen .overlay-content h1 {
+    color: #ff0044;
+    text-shadow: 0 0 10px #ff0044, 0 0 20px #ff0044, 0 0 40px #ff0044, 0 0 80px #ff004444;
+}
+
+.overlay-content p {
+    font-size: 15px;
+    margin-bottom: 32px;
+    color: #aaaacc;
+    letter-spacing: 1px;
+}
+
+/* Botones retro con borde neón */
+.btn-restart {
+    background-color: transparent;
+    color: #00ff88;
+    border: 2px solid #00ff88;
+    padding: 12px 36px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.btn-restart:hover {
+    background-color: #00ff88;
+    color: #080810;
+    box-shadow: 0 0 15px #00ff8866;
+}
+
+.btn-restart:focus {
+    outline: 2px solid #00ccff;
+    outline-offset: 2px;
+}
+
+/* Botón de derrota — rojo */
+#defeat-screen .btn-restart {
+    color: #ff0044;
+    border-color: #ff0044;
+}
+
+#defeat-screen .btn-restart:hover {
+    background-color: #ff0044;
+    color: #080810;
+    box-shadow: 0 0 15px #ff004466;
+}
+
+/* Puntuación en overlay de victoria */
+.victory-scores {
+    margin-bottom: 28px;
+}
+
+.victory-score-line {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ffcc00;
+    margin-bottom: 8px;
+}
+
+#victory-high-score {
+    color: #00ff88;
+}
+
+#victory-total-wins {
+    color: #aaaacc;
+}
+
+/* Indicador de nuevo récord — animación pulsante dorada */
+.victory-new-record {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ffcc00;
+    text-shadow: 0 0 8px #ffcc00, 0 0 16px #ffaa00, 0 0 32px #ff880044;
+    margin-top: 12px;
+    animation: newRecordPulse 0.8s ease-in-out infinite alternate;
+}
+
+.victory-new-record.hidden {
+    display: none;
+}
+
+@keyframes newRecordPulse {
+    from {
+        opacity: 0.7;
+        text-shadow: 0 0 8px #ffcc00, 0 0 16px #ffaa00;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 12px #ffcc00, 0 0 24px #ffaa00, 0 0 48px #ff880066;
+    }
+}
+
+/* Puntuación en overlay de derrota — tonos rojo/naranja */
+.defeat-scores {
+    margin-bottom: 28px;
+}
+
+.defeat-score-line {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ff6633;
+    margin-bottom: 8px;
+}
+
+#defeat-high-score {
+    color: #ff4444;
+}

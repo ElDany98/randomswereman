@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ransomwereman</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Canvas principal del juego -->
+    <div id="game-container">
+        <canvas id="game-canvas" width="600" height="520"></canvas>
+        <!-- Efecto de scanlines CRT sobre el canvas -->
+        <div id="scanlines"></div>
+
+        <!-- HUD del juego — retro-arcade mejorado -->
+        <div id="hud">
+            <span id="hud-title">▶ RANSOMWEREMAN</span>
+            <span id="hud-timer">TIEMPO: 3:00</span>
+            <span id="hud-objective">OBJETIVO: IMPLANTAR GUSANO</span>
+            <span id="hud-enemies">ENEMIGOS: 3</span>
+            <span id="hud-scripts">SCRIPTS: 0/1</span>
+            <span id="hud-score">PUNTOS: 0</span>
+            <span id="hud-exit">SALIDA: BLOQUEADA</span>
+        </div>
+
+        <!-- Overlay de victoria -->
+        <div id="victory-screen" class="overlay hidden">
+            <div class="overlay-content">
+                <h1>¡SISTEMA COMPROMETIDO!</h1>
+                <p>Gusano implantado. Extracción completada.</p>
+                <div class="victory-scores">
+                    <div id="victory-final-score" class="victory-score-line">PUNTUACIÓN: 0</div>
+                    <div id="victory-high-score" class="victory-score-line">RÉCORD: 0</div>
+                    <div id="victory-total-wins" class="victory-score-line">VICTORIAS: 0</div>
+                    <div id="victory-new-record" class="victory-new-record hidden">★ ¡NUEVO RÉCORD! ★</div>
+                </div>
+                <button id="btn-restart-victory" class="btn-restart">[ REINICIAR ]</button>
+            </div>
+        </div>
+
+        <!-- Overlay de derrota -->
+        <div id="defeat-screen" class="overlay hidden">
+            <div class="overlay-content">
+                <h1>CONEXIÓN TERMINADA</h1>
+                <p>Tu script te alcanzó. Sistema restaurado.</p>
+                <div class="defeat-scores">
+                    <div id="defeat-current-score" class="defeat-score-line">PUNTUACIÓN: 0</div>
+                    <div id="defeat-high-score" class="defeat-score-line">RÉCORD: 0</div>
+                </div>
+                <button id="btn-restart-defeat" class="btn-restart">[ REINTENTAR ]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts JS en orden de dependencia -->
+    <script src="js/constants.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/enemies.js"></script>
+    <script src="js/score.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
